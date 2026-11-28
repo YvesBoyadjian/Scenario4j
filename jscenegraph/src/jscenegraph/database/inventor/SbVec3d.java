@@ -699,4 +699,17 @@ public class SbVec3d implements Cloneable, Mutable {
 		s(2, other.g(2));
 	}
 
+    public String toString() {
+    	StringBuilder stringBuilder = new StringBuilder();
+    	stringBuilder.append(getClass().getSimpleName());
+    	stringBuilder.append("(");
+    	stringBuilder.append(getX());
+    	stringBuilder.append(",");
+    	stringBuilder.append(getY());
+    	stringBuilder.append(",");
+    	stringBuilder.append(getZ());
+    	stringBuilder.append(")");
+    	return stringBuilder.toString();
+    }
+
 }
