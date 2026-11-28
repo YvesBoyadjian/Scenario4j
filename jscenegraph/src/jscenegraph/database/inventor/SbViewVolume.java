@@ -850,6 +850,8 @@ public class SbViewVolume implements Mutable {
 		vv.nearDist = nearDist;
 		vv.nearToFar = nearToFar;
 
+		dpvv.update(this); //YB
+		
 		return vv;
 	}
 
@@ -984,6 +986,8 @@ public SbViewVolume zNarrow(float nearval, float farval)
 		ulf.copyFrom(ulfO.operator_add(projPoint));
 		nearDist = nearVal;
 		nearToFar = farVal - nearVal;
+
+		dpvv.update(this); //YB
 	}
 
 	////////////////////////////////////////////////////////////////////////
@@ -1487,6 +1491,8 @@ public SbViewVolume zNarrow(float nearval, float farval)
 		llf.copyFrom(llfO.operator_add(projPoint)); // For compatibility
 		lrf.copyFrom(lrfO.operator_add(projPoint));
 		ulf.copyFrom(ulfO.operator_add(projPoint));
+
+		dpvv.update(this); //YB
 	}
 	
 	static SbVec3f 
