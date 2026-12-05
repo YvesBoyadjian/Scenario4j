@@ -721,7 +721,7 @@ rayPickBoundingBox(SoRayPickAction action, final SbBox3f bbox)
           SoGLSLShaderProgram.Handle pHamdleO = SoGLShaderProgramElement.get(state).getGLSLShaderProgramHandleClass(state);
           SoGLSLShaderProgram.Handle.Uniform perVertexLocation = pHamdleO.glGetUniformLocation(state.getGL2(), s4j_PerVertexNormal);
           if (SoGLSLShaderProgram.Handle.Uniform.isValid(perVertexLocation)) {
-              state.getGL2().glUniform1i(perVertexLocation.location, 1);
+              state.getGL2().glUniform1i(perVertexLocation.getLocation(), 1);
           }
       }
 
@@ -737,7 +737,7 @@ rayPickBoundingBox(SoRayPickAction action, final SbBox3f bbox)
             SoGLSLShaderProgram.Handle pHamdleO = SoGLShaderProgramElement.get(state).getGLSLShaderProgramHandleClass(state);
             SoGLSLShaderProgram.Handle.Uniform perVertexLocation = pHamdleO.glGetUniformLocation(state.getGL2(), s4j_PerVertexNormal);
             if (SoGLSLShaderProgram.Handle.Uniform.isValid(perVertexLocation)) {
-                state.getGL2().glUniform1i(perVertexLocation.location, 0);
+                state.getGL2().glUniform1i(perVertexLocation.getLocation(), 0);
             }
         }
 

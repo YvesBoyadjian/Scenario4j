@@ -307,6 +307,7 @@ setAutoRedraw(boolean flag)
     	      glLazyElement.reset(state, SoLazyElement.masks.ALL_MASK.getValue());
     	    }
     	  }
+//    	  getSceneManager().getGLRenderAction().invalidateState();
 
     	  resendLastMousePosition();
     	  actualRedraw();    	

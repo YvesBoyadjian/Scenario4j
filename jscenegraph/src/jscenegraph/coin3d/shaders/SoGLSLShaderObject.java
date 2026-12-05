@@ -277,7 +277,7 @@ updateCoinParameter(SoState state, final SbName name, SoShaderParameter  param, 
 //              name.getString(), location, pHandle);
 //#endif
       if (SoGLSLShaderProgram.Handle.Uniform.isValid(location)) {
-        glue.glUniform1iARB(location.location, value);
+        glue.glUniform1iARB(location.getLocation(), value);
       }
     }
   }

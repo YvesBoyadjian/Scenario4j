@@ -172,12 +172,12 @@ getMaxGLSources(GL2 gl2)
 	
     // Inquire GL if not already done
     if (maxGLSources < 0) {
-        final int[]   max = new int[1];
-        gl2.glGetIntegerv(GL2.GL_MAX_LIGHTS, max,0);
-        maxGLSources = max[0];
-        if(0 == maxGLSources) {
+//        final int[]   max = new int[1];
+//        gl2.glGetIntegerv(GL2.GL_MAX_LIGHTS, max,0);
+//        maxGLSources = max[0];
+//        if(0 == maxGLSources) {
             maxGLSources = 9999; // CORE
-        }
+//        }
     }
 
     return maxGLSources;

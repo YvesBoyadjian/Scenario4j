@@ -926,7 +926,7 @@ updateStateMatrixParameters(final int cachecontext, SoState state)
 
             SoGLSLShaderProgram.Handle.Uniform fromXYUVLocation = pHandleO.glGetUniformLocation(/*pHandle,*/state.getGL2(), s4j_FromXYUV);
             if (SoGLSLShaderProgram.Handle.Uniform.isValid(fromXYUVLocation)) {
-                state.getGL2().glUniform1i(fromXYUVLocation.location, isActive ? 1 : 0);
+                state.getGL2().glUniform1i(fromXYUVLocation.getLocation(), isActive ? 1 : 0);
             }
 
             SoGLSLShaderProgram.Handle.Uniform xYUVLocation = pHandleO.glGetUniformLocation(state.getGL2(), s4j_XYUV);

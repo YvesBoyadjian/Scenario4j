@@ -65,15 +65,32 @@ protected
     private final Map<String,Uniform> uniformLocations = new HashMap<>();
 
     public static class Uniform {
-      public int location = -1;
+      private int location = -1;
+      private String name = "";
+      private int pHandle = -1;
       final float[] value4 = new float[4];
       final FloatBuffer value16 = /*BufferUtils.createFloatBuffer*/FloatBuffer.allocate(16); // No need to be direct
       final float[] value9 = new float[9];
 
-      public Uniform() {
+	  public int getPHandle() {
+		return pHandle;
+	  }
+      
+      public int getLocation() {
+    	  return location;
+      }
+      
+      public void setLocation(int location, String name, int pHandle) {
+    	  this.location = location;
+    	  this.name = name;
+    	  this.pHandle = pHandle;
+      }
+
+      public Uniform(int pHandle) {
         value4[0] = Float.NaN;
         value16.put(0,Float.NaN);
         value9[0] = Float.NaN;
+        this.pHandle = pHandle;
       }
 
       public static boolean isValid(Uniform uniform) {
@@ -143,7 +160,7 @@ protected
     public Uniform glGetUniformLocation(GL2 gl2, String name) {
       Uniform location = uniformLocations.get(name);
       if(null == location) {
-        location = new Uniform();
+        location = new Uniform(handle);
         location.location = gl2.glGetUniformLocation(handle, name);
         uniformLocations.put(name,location);
       }
