@@ -163,6 +163,8 @@ public class SceneGraphIndexedFaceSetShader implements SceneGraph {
 	 */
 	private SoSeparator realWorldSep = new SoSeparator();
 	
+	private SoGroup realWorldGroup = new SoGroup();
+	
 	private final SoTranslation transl = new SoTranslation();
 	
 	private float zTranslation;
@@ -737,6 +739,8 @@ public class SceneGraphIndexedFaceSetShader implements SceneGraph {
 		realWorldSep.addChild(new SoPerspectiveCamera());
 		
 		realWorldSep.renderCaching.setValue(SoSeparator.CacheEnabled.OFF);
+		
+		realWorldSep.addChild(realWorldGroup);
 
 	    SoCallback callback = new SoCallback();
 	    
@@ -749,7 +753,7 @@ public class SceneGraphIndexedFaceSetShader implements SceneGraph {
 	    	}
 	    });
 	    
-	    realWorldSep.addChild(callback);
+	    realWorldGroup.addChild(callback);
 
 		SoCallback objectivesCallback = new SoCallback();
 		objectivesCallback.setCallback(action->{
@@ -759,7 +763,7 @@ public class SceneGraphIndexedFaceSetShader implements SceneGraph {
 			}
 		});
 
-		realWorldSep.addChild(objectivesCallback);
+		realWorldGroup.addChild(objectivesCallback);
 	    
 	    //sep.addChild(new SoAbort());
 	    
@@ -769,15 +773,15 @@ public class SceneGraphIndexedFaceSetShader implements SceneGraph {
 	    environment.fogColor.setValue(new SbColor(SKY_COLOR.darker().operator_mul(overallContrast)));
 	    environment.fogVisibility.setValue(4.5e4f/*5e4f*/);
 	    
-	    realWorldSep.addChild(environment);
+	    realWorldGroup.addChild(environment);
 
 	    SoComplexity complexity = new SoComplexity();
 	    complexity.textureQuality.setValue(0.9f);
-	    realWorldSep.addChild(complexity);
+	    realWorldGroup.addChild(complexity);
 	    
 	    SoDepthBuffer depthBuffer1 = new SoDepthBuffer();
 	    depthBuffer1.clamp.setValue(true);
-	    realWorldSep.addChild(depthBuffer1);	    
+	    realWorldGroup.addChild(depthBuffer1);	    
 	    
 	    sunView = new SoSphere();
 	    sunView.radius.setValue(SUN_RADIUS/SUN_REAL_DISTANCE*SUN_FAKE_DISTANCE);
@@ -898,10 +902,10 @@ public class SceneGraphIndexedFaceSetShader implements SceneGraph {
 	    sky[3].intensity.setValue(SKY_INTENSITY*overallContrast);
 	    sky[3].direction.setValue(-1, 0, -1);
 	    
-	    realWorldSep.addChild(sky[0]);
-	    realWorldSep.addChild(sky[1]);
-	    realWorldSep.addChild(sky[2]);
-	    realWorldSep.addChild(sky[3]);
+	    realWorldGroup.addChild(sky[0]);
+	    realWorldGroup.addChild(sky[1]);
+	    realWorldGroup.addChild(sky[2]);
+	    realWorldGroup.addChild(sky[3]);
 	    
 	    //shadowGroup = new SoSeparator();
 //	    shadowGroup = new SoShadowGroup() {
@@ -1038,7 +1042,7 @@ public class SceneGraphIndexedFaceSetShader implements SceneGraph {
 
 		SoCallback douglasLoadCountCallback = new SoCallback();
 
-		realWorldSep.addChild(douglasLoadCountCallback);
+		realWorldGroup.addChild(douglasLoadCountCallback);
 
 		douglasLoadCountCallback.setCallback((action)->{
 			douglasLoadCount.reset();
@@ -1500,7 +1504,7 @@ public class SceneGraphIndexedFaceSetShader implements SceneGraph {
 
 		shadowGroup.addChild(actorsGroup);
 
-		realWorldSep.addChild(shadowGroup);
+		realWorldGroup.addChild(shadowGroup);
 
 		// _______________________________________________ shadows
 		
@@ -1703,7 +1707,7 @@ public class SceneGraphIndexedFaceSetShader implements SceneGraph {
 		
 		rulerSwitch.addChild(rulerText);
 		
-		realWorldSep.addChild(rulerSwitch);
+		realWorldGroup.addChild(rulerSwitch);
 		
 		// ____________________________________________________ Polyline
 	    
@@ -1721,7 +1725,7 @@ public class SceneGraphIndexedFaceSetShader implements SceneGraph {
 		
 		polylineSep.addChild(polylineSwitch);
 		
-		realWorldSep.addChild(polylineSep);				
+		realWorldGroup.addChild(polylineSep);				
 		
 		sep.addChild(onScreenShaderProgram);
 
@@ -2219,6 +2223,10 @@ public class SceneGraphIndexedFaceSetShader implements SceneGraph {
 	}
 	
 	public SoNode getRealWorldSceneGraph() {
+		return realWorldGroup;
+	}
+	
+	public SoNode getRealWorldSceneSep() {
 		return realWorldSep;
 	}
 
