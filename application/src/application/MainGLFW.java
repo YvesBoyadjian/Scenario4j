@@ -652,7 +652,7 @@ public class MainGLFW {
 	                }
 	
 	                SbViewportRegion vr = this.getSceneHandler().getViewportRegion();
-	                SoNode sg_ = sg.getRealWorldSceneGraph();//this.getSceneHandler().getSceneGraph();
+	                SoNode sg_ = sg.getRealWorldSceneSep();//this.getSceneHandler().getSceneGraph();
 	
 	//				TargetSearchRunnable tsr = new TargetSearchRunnable(this, vr, sg);
 	//				tsr.run();
@@ -682,6 +682,18 @@ public class MainGLFW {
                             if (severity == GL_DEBUG_SEVERITY_HIGH) {
                                 String messageStr = getMessage(length, message);
                                 System.err.println("OpenGL Error : " + messageStr);
+                            }
+                            else if (severity == GL_DEBUG_SEVERITY_MEDIUM) {
+                                String messageStr = getMessage(length, message);
+                                System.err.println("OpenGL Warning : " + messageStr);
+                            }
+                            else if (severity == GL_DEBUG_SEVERITY_LOW) {
+                                String messageStr = getMessage(length, message);
+                                System.err.println("OpenGL Warning : " + messageStr);
+                            }
+                            else if (severity == GL_DEBUG_SEVERITY_NOTIFICATION) {
+                                String messageStr = getMessage(length, message);
+                                System.out.println("OpenGL Notification : " + messageStr);
                             }
                         }
                     }, 0);
@@ -1090,10 +1102,10 @@ public class MainGLFW {
         GL2 gl2 = new GL2() {
         };
 
-        int[] depthBits = new int[1];
-        gl2.glGetIntegerv(GL2.GL_DEPTH_BITS, depthBits);
-
-        System.out.println("Depth Buffer : " + depthBits[0]);
+//        int[] depthBits = new int[1];
+//        gl2.glGetIntegerv(GL2.GL_DEPTH_BITS, depthBits);
+//
+//        System.out.println("Depth Buffer : " + depthBits[0]);
 
         String glVersion = (String) GL11.glGetString(GL2.GL_VERSION);
 
