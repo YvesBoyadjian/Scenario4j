@@ -161,15 +161,15 @@ public class cc_glglue {
 	    gl2.glGetIntegerv(GL2.GL_MAX_TEXTURE_SIZE, gltmp,0);
 	    max_texture_size = gltmp[0];
 
-	    gl2.glGetIntegerv(GL2.GL_MAX_LIGHTS, gltmp);
+//	    gl2.glGetIntegerv(GL2.GL_MAX_LIGHTS, gltmp);
 
-	    int maxLightsError = GL11.glGetError();
+//	    int maxLightsError = GL11.glGetError();
 
-	    if(GL_NO_ERROR == maxLightsError)
-	    	max_lights = (int) gltmp[0];
-	    else {
+//	    if(GL_NO_ERROR == maxLightsError)
+//	    	max_lights = (int) gltmp[0];
+//	    else {
 	    	max_lights = 16384; // Let's be optimistic
-		}
+//		}
 	    
 	    maxtextureunits = 1; /* when multitexturing is not available */
 	    //if (w->glActiveTexture) {
