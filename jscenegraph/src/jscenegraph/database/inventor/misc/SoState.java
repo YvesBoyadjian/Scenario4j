@@ -667,4 +667,7 @@ public class SoState implements Destroyable {
 	   public     SoElement getElementNoPush(int stackIndex)
 	            { return stack[stackIndex]; }
 	   	   
+	   public String toString() {
+		   return "SoState: Depth: " + getDepth();
+	   }
 }

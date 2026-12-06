@@ -28,4 +28,10 @@ public class SoNodePtr implements Mutable {
 		return ptr;
 	}
 
+	public String toString() {
+		if (ptr == null) {
+			return "null";
+		}
+		return ptr.toString();
+	}
 }
