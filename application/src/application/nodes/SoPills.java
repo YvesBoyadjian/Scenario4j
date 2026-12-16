@@ -68,4 +68,14 @@ public class SoPills {
         commonPart.addChild(footPos);
         commonPart.addChild(head);
     }
+    
+    private boolean dontReenter;
+
+	public boolean dontReenter() {
+		return dontReenter;
+	}
+
+	public void setDontReenter(boolean b) {
+		this.dontReenter = b;		
+	}
 }

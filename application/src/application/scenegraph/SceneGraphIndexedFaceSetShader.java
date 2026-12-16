@@ -165,6 +165,8 @@ public class SceneGraphIndexedFaceSetShader implements SceneGraph {
 	
 	private SoGroup realWorldGroup = new SoGroup();
 	
+	private SoGroup realWorldGroup2 = new SoGroup();
+	
 	private final SoTranslation transl = new SoTranslation();
 	
 	private float zTranslation;
@@ -207,6 +209,7 @@ public class SceneGraphIndexedFaceSetShader implements SceneGraph {
 	SoEnvironment environment = new SoEnvironment();
 
 	SoVolumetricShadowGroup shadowGroup;
+	SoVolumetricShadowGroup shadowGroup2;
 	//SoNode shadowTree;
 	SoNode chunkTree;
 	Supplier<SoCamera> camera;
@@ -753,7 +756,10 @@ public class SceneGraphIndexedFaceSetShader implements SceneGraph {
 	    	}
 	    });
 	    
+	    realWorldGroup2.ref();
+	    
 	    realWorldGroup.addChild(callback);
+	    realWorldGroup2.addChild(callback);
 
 		SoCallback objectivesCallback = new SoCallback();
 		objectivesCallback.setCallback(action->{
@@ -774,14 +780,17 @@ public class SceneGraphIndexedFaceSetShader implements SceneGraph {
 	    environment.fogVisibility.setValue(4.5e4f/*5e4f*/);
 	    
 	    realWorldGroup.addChild(environment);
+	    realWorldGroup2.addChild(environment);
 
 	    SoComplexity complexity = new SoComplexity();
 	    complexity.textureQuality.setValue(0.9f);
 	    realWorldGroup.addChild(complexity);
+	    realWorldGroup2.addChild(complexity);
 	    
 	    SoDepthBuffer depthBuffer1 = new SoDepthBuffer();
 	    depthBuffer1.clamp.setValue(true);
 	    realWorldGroup.addChild(depthBuffer1);	    
+	    realWorldGroup2.addChild(depthBuffer1);	    
 	    
 	    sunView = new SoSphere();
 	    sunView.radius.setValue(SUN_RADIUS/SUN_REAL_DISTANCE*SUN_FAKE_DISTANCE);
@@ -906,18 +915,14 @@ public class SceneGraphIndexedFaceSetShader implements SceneGraph {
 	    realWorldGroup.addChild(sky[1]);
 	    realWorldGroup.addChild(sky[2]);
 	    realWorldGroup.addChild(sky[3]);
+	    realWorldGroup2.addChild(sky[0]);
+	    realWorldGroup2.addChild(sky[1]);
+	    realWorldGroup2.addChild(sky[2]);
+	    realWorldGroup2.addChild(sky[3]);
 	    
 	    //shadowGroup = new SoSeparator();
 //	    shadowGroup = new SoShadowGroup() {
-		shadowGroup = new SoVolumetricShadowGroup() {
-			public void ref() {
-				super.ref();
-			}
-			
-			public void unref() {
-				super.unref();
-			}
-		};
+		shadowGroup = new SoVolumetricShadowGroup();
 		shadowGroup.renderCaching.setValue(SoSeparator.CacheEnabled.OFF);
 		shadowGroup.isActive.setValue(true);
 	    shadowGroup.quality.setValue(1.0f);
@@ -930,6 +935,20 @@ public class SceneGraphIndexedFaceSetShader implements SceneGraph {
 	    shadowGroup.threshold.setValue(0.9f);
 	    shadowGroup.epsilon.setValue(3.0e-6f);
 	    shadowGroup.smoothBorder.setValue(1.0f);
+	    
+		shadowGroup2 = new SoVolumetricShadowGroup();
+		shadowGroup2.renderCaching.setValue(SoSeparator.CacheEnabled.OFF);
+		shadowGroup2.isActive.setValue(true);
+	    shadowGroup2.quality.setValue(1.0f);
+	    shadowGroup2.precision.setValue(0.01f);
+	    shadowGroup2.intensity.setValue(1.0f);
+//	    shadowGroup.visibilityNearRadius.setValue(5000);
+//	    shadowGroup.visibilityRadius.setValue(10000);
+//	    shadowGroup.visibilityFlag.setValue(SoShadowGroup.VisibilityFlag.ABSOLUTE_RADIUS);
+	    shadowGroup2.visibilityFlag.setValue(SoShadowGroup.VisibilityFlag.PROJECTED_BBOX_DEPTH_FACTOR);
+	    shadowGroup2.threshold.setValue(0.9f);
+	    shadowGroup2.epsilon.setValue(3.0e-6f);
+	    shadowGroup2.smoothBorder.setValue(1.0f);
 	    
 	for(int is=0;is<4;is++) {
 	    sunLight[is] = new SoShadowDirectionalLight();
@@ -948,14 +967,17 @@ public class SceneGraphIndexedFaceSetShader implements SceneGraph {
 		}
 	    
 	    shadowGroup.addChild(sunLight[is]);
+	    shadowGroup2.addChild(sunLight[is]);
 	    sunLight[is].enableNotify(false); // In order not to recompute shaders
 	}
 
 	skySep.addChild(transl);
 
 	shadowGroup.addChild(skySep);
+	shadowGroup2.addChild(skySep);
 	    
 	shadowGroup.addChild(sunSep); // Sun must be drawn after sky
+	shadowGroup2.addChild(sunSep); // Sun must be drawn after sky
     
 	    SoSeparator landSep = new SoSeparator();
 	    //landSep.renderCulling.setValue(SoSeparator.CacheEnabled.ON);
@@ -1037,6 +1059,7 @@ public class SceneGraphIndexedFaceSetShader implements SceneGraph {
 	    landSep.addChild(chunkTree);
 	    
 		shadowGroup.addChild(landSep);
+		shadowGroup2.addChild(landSep);
 
 		// ___________________________________________________________ Douglas trees
 
@@ -1187,9 +1210,10 @@ public class SceneGraphIndexedFaceSetShader implements SceneGraph {
 		
 		douglasSep.addChild(douglasSepF);
 		
-		if(WITH_DOUGLAS)
+		if(WITH_DOUGLAS) {
 			shadowGroup.addChild(douglasSep);
-
+			shadowGroup2.addChild(douglasSep);
+		}
 		// ____________________________________________________________ Targets
 
 		Target seals_ = new Seals(this);
@@ -1482,6 +1506,7 @@ public class SceneGraphIndexedFaceSetShader implements SceneGraph {
 		//planksSeparator.addChild(ot.getTexture());
 
 		shadowGroup.addChild(planksSeparator);
+		shadowGroup2.addChild(planksSeparator);
 
 		// _______________________________________________ Enemies
 
@@ -1503,8 +1528,10 @@ public class SceneGraphIndexedFaceSetShader implements SceneGraph {
 		shadowGroup.addChild(cat);
 
 		shadowGroup.addChild(actorsGroup);
+		shadowGroup2.addChild(actorsGroup);
 
 		realWorldGroup.addChild(shadowGroup);
+		realWorldGroup2.addChild(shadowGroup2);
 
 		// _______________________________________________ shadows
 		
@@ -2223,7 +2250,7 @@ public class SceneGraphIndexedFaceSetShader implements SceneGraph {
 	}
 	
 	public SoNode getRealWorldSceneGraph() {
-		return realWorldGroup;
+		return realWorldGroup2;
 	}
 	
 	public SoNode getRealWorldSceneSep() {
@@ -2834,6 +2861,8 @@ public class SceneGraphIndexedFaceSetShader implements SceneGraph {
 	public void preDestroy() {
 		
 		shadowGroup.removeAllChildren();
+		shadowGroup2.removeAllChildren();
+		shadowGroup2.unref();
 		
 		for(int i=0; i<4; i++) {
 			sunLight[i].on.setValue(false);
